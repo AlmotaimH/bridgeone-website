@@ -117,7 +117,7 @@
         new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false })
           .formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
         var h = parseInt(o.hour, 10) % 24;
-        var open = ["Mon", "Tue", "Wed", "Thu"].indexOf(o.weekday) !== -1 && h >= 10 && h < 19;
+        var open = (["Mon", "Tue", "Wed", "Thu"].indexOf(o.weekday) !== -1 && h >= 10 && h < 19) || (o.weekday === "Fri" && h >= 10 && h < 15);
         clock.classList.toggle("open", open);
         clock.innerHTML = '<span class="dot" aria-hidden="true"></span><span>' + clock.getAttribute("data-city") + ' <span dir="ltr">' + (h < 10 ? "0" + h : h) + ":" + o.minute + '</span></span><span class="st">' + clock.getAttribute(open ? "data-open" : "data-closed") + "</span>";
       } catch (e) {}
@@ -442,4 +442,56 @@
   window.addEventListener("resize", fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   window.addEventListener("load", fit);
+})();
+
+/* Email me my results (opt-in; nothing is sent unless the visitor submits) */
+(function () {
+  var forms = document.querySelectorAll("[data-share]");
+  if (!forms.length) return;
+  var EP = "https://formsubmit.co/ajax/info@bridge-one.ca";
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function T(k) { var el = document.querySelector('[data-i18n="share.' + k + '"]'); return el ? el.textContent : ""; }
+  function txt(sel, root) { var e = (root || document).querySelector(sel); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }
+  function summary(form) {
+    var L = [];
+    var dx = form.closest(".dx-check");
+    if (dx) {
+      L.push("Decision check: " + txt(".dx-pct", dx) + " " + txt(".dx-rv span", dx));
+      [].forEach.call(dx.querySelectorAll(".dx-q"), function (q) {
+        var b = q.querySelector('button[aria-pressed="true"]');
+        L.push("- " + txt(".dx-qn", q) + ": " + (b ? b.textContent.trim() : ""));
+      });
+      L.push("Where gains are likely: " + txt(".dx-gains", dx));
+      L.push("Recommendation: " + txt(".dx-vs", dx) + ". " + txt(".dx-va", dx));
+    } else {
+      var chk = form.closest(".check");
+      L.push("Business check: overall " + txt(".ovn", chk) + " / 5");
+      [].forEach.call(chk.querySelectorAll(".rng"), function (r) {
+        var i = r.querySelector("input"); L.push("- " + txt(".rl span", r) + ": " + (i ? i.value : "") + " / 5");
+      });
+      L.push("Where we would start: " + txt(".vs", chk) + ". " + txt(".va", chk));
+    }
+    return L.join("\n");
+  }
+  [].forEach.call(forms, function (f) {
+    var msg = f.querySelector(".rs-m"), btn = f.querySelector("button");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var em = f.querySelector('input[type=email]'), cb = f.querySelector('input[type=checkbox]');
+      if (f.querySelector(".rs-hp").value) return;
+      if (!emailRe.test(em.value.trim()) || !cb.checked) { f.classList.add("bad"); (emailRe.test(em.value.trim()) ? cb : em).focus(); return; }
+      f.classList.remove("bad");
+      var body = summary(f), d = new FormData();
+      d.append("email", em.value.trim()); d.append("name", "Self-check results");
+      d.append("message", "Visitor asked for these results by email (" + document.documentElement.lang + ").\n\n" + body);
+      d.append("_subject", T("subj") || "Your results from bridge-one.ca");
+      d.append("_template", "box"); d.append("_captcha", "false");
+      d.append("_autoresponse", T("intro") + "\n\n" + body);
+      btn.disabled = true;
+      fetch(EP, { method: "POST", body: d, headers: { Accept: "application/json" } })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (j) { if (!j || String(j.success) !== "true") throw 0; msg.textContent = T("ok"); msg.hidden = false; f.classList.add("sent"); })
+        .catch(function () { btn.disabled = false; msg.textContent = T("err"); msg.hidden = false; });
+    });
+  });
 })();

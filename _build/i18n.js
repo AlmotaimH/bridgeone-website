@@ -448,4 +448,18 @@ AR:{home:"الرئيسية",sub:"أخبرنا إلى أين تريد أن تأخ
     function setp(o,path,v){var k=path.split("."),i;for(i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v;}
     ["EN","FR","AR"].forEach(function(l){for(var p in X[l])setp(T[l],p,X[l][p]);});
   })();
+
+  /* Friday hours + email-my-results (Dec 8, 2026) */
+  T.EN.contact.hours="Mon–Thu 10:00 am – 7:00 pm, Fri 10:00 am – 3:00 pm ET";
+  T.FR.contact.hours="Lun–jeu 10 h – 19 h, ven 10 h – 15 h (HE)";
+  T.AR.contact.hours="الاثنين–الخميس 10:00 ص – 7:00 م، الجمعة 10:00 ص – 3:00 م بتوقيت الشرق";
+  T.EN.contact.bookBody="Pick a time that suits you: Monday to Thursday, 10:00 am – 7:00 pm, or Friday, 10:00 am – 3:00 pm ET. You’ll get a video link by email.";
+  T.FR.contact.bookBody="Choisissez le moment qui vous convient : du lundi au jeudi, de 10 h à 19 h, ou le vendredi, de 10 h à 15 h (HE). Vous recevrez un lien vidéo par courriel.";
+  T.AR.contact.bookBody="اختر الوقت المناسب لك: من الاثنين إلى الخميس من 10:00 ص إلى 7:00 م، أو الجمعة من 10:00 ص إلى 3:00 م بتوقيت الشرق. سيصلك رابط مكالمة الفيديو عبر البريد الإلكتروني.";
+  T.EN.check.note="Your answers stay on this page unless you choose to email yourself the results.";
+  T.FR.check.note="Vos réponses restent sur cette page, sauf si vous choisissez de recevoir vos résultats par courriel.";
+  T.AR.check.note="تبقى إجاباتك في هذه الصفحة ما لم تختر إرسال النتائج إلى بريدك الإلكتروني.";
+  T.EN.share={t:"Email me these results",l:"Your email",b:"Send my results",c:"I agree that BridgeOne may email me these results and reply once about them.",ok:"Sent. Check your inbox (and spam folder) in a minute.",err:"We couldn’t send it from the page. Please email info@bridge-one.ca and we’ll send it to you.",subj:"Your results from bridge-one.ca",intro:"Thank you for using the BridgeOne self-check. Your results are below. To talk them through, book a free 30-minute call: bridge-one.ca/#contact"};
+  T.FR.share={t:"Recevoir ces résultats par courriel",l:"Votre courriel",b:"Envoyer mes résultats",c:"J’accepte que BridgeOne m’envoie ces résultats par courriel et me réponde une fois à ce sujet.",ok:"Envoyé. Vérifiez votre boîte de réception (et vos pourriels) dans une minute.",err:"Envoi impossible depuis la page. Écrivez à info@bridge-one.ca et nous vous les enverrons.",subj:"Vos résultats de bridge-one.ca",intro:"Merci d’avoir utilisé l’autodiagnostic BridgeOne. Vos résultats sont ci-dessous. Pour en discuter, réservez un appel gratuit de 30 minutes : bridge-one.ca/fr/#contact"};
+  T.AR.share={t:"أرسل لي هذه النتائج بالبريد",l:"بريدك الإلكتروني",b:"أرسل نتائجي",c:"أوافق على أن ترسل BridgeOne هذه النتائج إلى بريدي وأن ترد عليّ مرة واحدة بشأنها.",ok:"تم الإرسال. تحقق من صندوق الوارد (والرسائل غير المرغوبة) بعد دقيقة.",err:"تعذّر الإرسال من الصفحة. راسلنا على info@bridge-one.ca وسنرسلها لك.",subj:"نتائجك من bridge-one.ca",intro:"شكرًا لاستخدامك التقييم الذاتي من BridgeOne. نتائجك أدناه. لمناقشتها، احجز مكالمة مجانية مدتها 30 دقيقة: bridge-one.ca/ar/#contact"};
 })(window.BO_I18N);

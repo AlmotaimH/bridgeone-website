@@ -8,7 +8,7 @@ It regenerates every page in English, French (/fr/) and Arabic (/ar/).
 import json, subprocess, re, html, os, glob
 
 B = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(B)
-V = '74'
+V = '77'
 SITE = 'https://bridge-one.ca/'
 CO = 'https://www.linkedin.com/company/110901315/'
 ME = 'https://www.linkedin.com/in/almotaimh/'
@@ -305,7 +305,7 @@ def insights_page(L):
 PRIV = {
  'EN': dict(t='Privacy policy', up='Last updated: November 22, 2026', secs=[
   (None, 'BridgeOne Inc. (“BridgeOne”, “we”) respects your privacy. This policy explains what personal information we collect through this website and how we use it, in line with Canada’s Personal Information Protection and Electronic Documents Act (PIPEDA).'),
-  ('What we collect', 'When you use our contact form, call or email us, or book a consultation, we collect the details you provide, such as your name, email address, company and message.'),
+  ('What we collect', 'When you use our contact form, call or email us, or book a consultation, we collect the details you provide, such as your name, email address, company and message. If you ask us to email you the results of a self-check on this site, we collect your email address and the results.'),
   ('How we use it', 'We use your information only to respond to your enquiry and provide our services. We do not sell your personal information.'),
   ('How long we keep it', 'We keep your information only as long as we need it to respond to you, deliver our services and meet legal or contractual obligations, then delete it.'),
   ('Service providers', 'We use trusted providers to host this website, deliver contact-form messages, handle consultation bookings and run our email. They handle your information only on our behalf, and some may process it outside Canada. Our newsletter, Bridging the Gap, is published on LinkedIn, and subscriptions are managed by LinkedIn under its own privacy policy.'),
@@ -315,7 +315,7 @@ PRIV = {
   ('Contact', 'Hossam Almotaim, Founder, is responsible for privacy at BridgeOne. Questions about this policy? Email {e}.')]),
  'FR': dict(t='Politique de confidentialité', up='Dernière mise à jour : 22 novembre 2026', secs=[
   (None, 'BridgeOne Inc. (« BridgeOne », « nous ») respecte votre vie privée. La présente politique explique quels renseignements personnels nous recueillons par l’entremise de ce site Web et comment nous les utilisons, conformément à la Loi sur la protection des renseignements personnels et les documents électroniques (LPRPDE) du Canada.'),
-  ('Ce que nous recueillons', 'Lorsque vous utilisez notre formulaire de contact, nous appelez ou nous écrivez, ou réservez une consultation, nous recueillons les renseignements que vous fournissez, comme votre nom, votre adresse courriel, votre entreprise et votre message.'),
+  ('Ce que nous recueillons', 'Lorsque vous utilisez notre formulaire de contact, nous appelez ou nous écrivez, ou réservez une consultation, nous recueillons les renseignements que vous fournissez, comme votre nom, votre adresse courriel, votre entreprise et votre message. Si vous demandez de recevoir par courriel les résultats d’un autodiagnostic du site, nous recueillons votre adresse courriel et ces résultats.'),
   ('Comment nous les utilisons', 'Nous utilisons vos renseignements uniquement pour répondre à votre demande et fournir nos services. Nous ne vendons pas vos renseignements personnels.'),
   ('Durée de conservation', 'Nous conservons vos renseignements seulement le temps nécessaire pour vous répondre, fournir nos services et respecter nos obligations légales ou contractuelles, puis nous les supprimons.'),
   ('Fournisseurs de services', 'Nous faisons appel à des fournisseurs de confiance pour héberger ce site, acheminer les messages du formulaire, gérer les réservations de consultation et nos courriels. Ils traitent vos renseignements uniquement en notre nom, et certains peuvent les traiter à l’extérieur du Canada. Notre infolettre, Bridging the Gap, est publiée sur LinkedIn; les abonnements sont gérés par LinkedIn selon sa propre politique de confidentialité.'),
@@ -325,7 +325,7 @@ PRIV = {
   ('Nous joindre', 'Hossam Almotaim, fondateur, est responsable de la protection des renseignements personnels chez BridgeOne. Des questions sur cette politique? Écrivez à {e}.')]),
  'AR': dict(t='سياسة الخصوصية', up='آخر تحديث: 22 نوفمبر 2026', secs=[
   (None, 'تحترم BridgeOne Inc. («BridgeOne» أو «نحن») خصوصيتك. توضّح هذه السياسة المعلومات الشخصية التي نجمعها عبر هذا الموقع وكيف نستخدمها، وفقًا لقانون حماية المعلومات الشخصية والوثائق الإلكترونية الكندي (PIPEDA).'),
-  ('ما الذي نجمعه', 'عند استخدامك نموذج التواصل أو اتصالك بنا أو مراسلتنا أو حجز استشارة، نجمع البيانات التي تقدّمها، مثل اسمك وبريدك الإلكتروني وشركتك ورسالتك.'),
+  ('ما الذي نجمعه', 'عند استخدامك نموذج التواصل أو اتصالك بنا أو مراسلتنا أو حجز استشارة، نجمع البيانات التي تقدّمها، مثل اسمك وبريدك الإلكتروني وشركتك ورسالتك. وإذا طلبت إرسال نتائج التقييم الذاتي في الموقع إلى بريدك، نجمع بريدك الإلكتروني والنتائج.'),
   ('كيف نستخدمها', 'نستخدم معلوماتك فقط للرد على استفسارك وتقديم خدماتنا. نحن لا نبيع معلوماتك الشخصية.'),
   ('مدة الاحتفاظ', 'نحتفظ بمعلوماتك فقط للمدة اللازمة للرد عليك وتقديم خدماتنا والوفاء بالتزاماتنا القانونية أو التعاقدية، ثم نحذفها.'),
   ('مزوّدو الخدمات', 'نستعين بمزوّدين موثوقين لاستضافة هذا الموقع وإيصال رسائل نموذج التواصل وإدارة حجوزات الاستشارات وبريدنا الإلكتروني. يتعاملون مع معلوماتك نيابةً عنا فقط، وقد يعالجها بعضهم خارج كندا. تُنشر نشرتنا Bridging the Gap على لينكدإن، وتُدار الاشتراكات فيها من قِبل لينكدإن وفق سياسة الخصوصية الخاصة به.'),
@@ -368,7 +368,7 @@ def home_page(L):
     ld = json.dumps({"@context": "https://schema.org", "@type": "ProfessionalService", "name": "BridgeOne Inc.", "slogan": "Excellence With Purpose",
         "url": SITE, "logo": SITE + "assets/icon-512.png", "description": g('EN', 'meta.desc'), "telephone": "+1-647-335-5647", "email": "info@bridge-one.ca",
         "areaServed": "Greater Toronto Area, Ontario, Canada", "address": {"@type": "PostalAddress", "addressRegion": "ON", "addressCountry": "CA"},
-        "openingHours": "Mo-Th 10:00-19:00", "sameAs": [CO],
+        "openingHours": ["Mo-Th 10:00-19:00", "Fr 10:00-15:00"], "sameAs": [CO],
         "founder": {"@type": "Person", "name": "Hossam Almotaim", "sameAs": ME}}, ensure_ascii=False)
     return head(L, g(L, 'meta.title'), g(L, 'meta.desc'), '', extra=f'<script type="application/ld+json">{ld}</script>\n') + body
 

@@ -8,7 +8,7 @@ It regenerates every page in English, French (/fr/) and Arabic (/ar/).
 import json, subprocess, re, html, os, glob
 
 B = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(B)
-V = '78'
+V = '79'
 SITE = 'https://bridge-one.ca/'
 CO = 'https://www.linkedin.com/company/110901315/'
 ME = 'https://www.linkedin.com/in/almotaimh/'
@@ -194,6 +194,8 @@ VIS = {
    [('e7-guide', 'Field guide: find the broken ring, safety is designed not declared, myth versus evidence, a team check-up and the SCORE 30-day playbook'),
     ('e7-teamwork', 'Poster: Many teams change course halfway whether you plan it or not, with Gersick (1988) project timelines'),
     ('e7-culture', 'Poster: It\'s not just the pay, culture is often the louder reason, with toxic culture 10.4 times as powerful as pay in predicting attrition')]),
+ 'decide-like-a-leader': ('e8', 'Edition 8 cover: Decide Like a Leader, with the CALL check of consequence, acceptance, local knowledge and latitude, and five ways to involve people from decide to delegate',
+   [('e8-guide', 'Field guide: run the CALL check, pick one of five decision processes, run a premortem, three myths to drop and a 30-day plan')]),
 }
 def cover_of(a): return VIS.get(a['slug'])
 ARTS = load_articles()
